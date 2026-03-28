@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VirtualOS</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+    
+<link rel="stylesheet" href="./css/core.css">
+<link rel="stylesheet" href="./css/boot.css">
+<link rel="stylesheet" href="./css/frames.css">
+<link rel="stylesheet" href="./css/system.css">
+</head>
+<body>
+
+    <div id="startup-screen">
+        <div class="boot-logo">VirtualOS</div>
+        <div id="boot-console"></div>
+        <div class="loader-track">
+            <div id="loading-bar"></div>
+        </div>
+    </div>
+
+    <div id="desktop">
+        </div>
+
+    <div id="taskbar">
+        <div id="start-btn">
+            <i class="ri-command-line"></i>
+        </div>
+
+        <div id="active-apps">
+            </div>
+
+        <div id="info-ticker">
+            <span id="news-feed">Initializing VirtualOS...</span>
+            <span id="weather-temp">--°C</span>
+        </div>
+
+        <div id="system-tray">
+            <div id="clock">00:00</div>
+            <div id="date">00 | 00 | 0000</div>
+        </div>
+    </div>
+
+    <script src="js/FrameUtils.js"></script>
+    <script src="js/sm.js"></script>
+    <script src="js/boot.js"></script>
+
+</body>
+</html>

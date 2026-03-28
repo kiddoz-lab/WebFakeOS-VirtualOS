@@ -1,0 +1,20 @@
+<svg width="1920" height="1080" viewBox="0 0 1920 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1920" height="1080" fill="#050508"/>
+    
+    <circle cx="960" cy="540" r="800" fill="url(#paint0_radial)" fill-opacity="0.15"/>
+    
+    <defs>
+        <pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse">
+            <path d="M 100 0 L 0 0 0 100" fill="none" stroke="white" stroke-width="0.5" stroke-opacity="0.03"/>
+        </pattern>
+        
+        <radialGradient id="paint0_radial" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(960 540) rotate(90) scale(540 960)">
+            <stop stop-color="white"/>
+            <stop offset="1" stop-color="#050508" stop-opacity="0"/>
+        </radialGradient>
+    </defs>
+    
+    <rect width="1920" height="1080" fill="url(#grid)"/>
+    
+    <path d="M920 480L960 560L1000 480" stroke="white" stroke-opacity="0.1" stroke-width="2" stroke-linecap="round"/>
+</svg>

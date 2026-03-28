@@ -1,0 +1,128 @@
+.frame {
+    position: absolute;
+    min-width: 320px;
+    min-height: 200px;
+    background: rgba(10, 11, 16, 0.7); /* Deep glass goess  rooommm*/
+    backdrop-filter: blur(25px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    /* Transition everything for organic 'pop' feel so its glassy morphic */
+    transition: 
+        transform 0.4s cubic-bezier(0.1, 0.9, 0.2, 1), 
+        opacity 0.3s ease, 
+        width 0.4s cubic-bezier(0.1, 0.9, 0.2, 1), 
+        height 0.4s cubic-bezier(0.1, 0.9, 0.2, 1), 
+        top 0.4s cubic-bezier(0.1, 0.9, 0.2, 1), 
+        left 0.4s cubic-bezier(0.1, 0.9, 0.2, 1);
+}
+
+/* The header... where the magic happens... ya we cakll it becuyase... I like it to instead of dragging */
+.frame-header {
+    height: 38px;
+    background: rgba(255, 255, 255, 0.03);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    user-select: none;
+}
+
+.frame-meta {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: rgba(255, 255, 255, 0.5);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.frame-ops {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+/* The buttons... they like to glow so... we let them do it */
+.f-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0.3;
+    transition: opacity 0.2s, transform 0.1s;
+}
+
+.f-btn img {
+    width: 14px;
+    height: 14px;
+    pointer-events: none;
+}
+
+.f-btn:hover {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+/* Specific hover glows... because details matter yes... its umm why do I make this harder goddd!!! */
+.close-btn:hover { filter: drop-shadow(0 0 5px #ff4d4d); }
+.max-btn:hover { filter: drop-shadow(0 0 5px #ffffff); }
+.min-btn:hover { filter: drop-shadow(0 0 5px #58a6ff); }
+
+.f-btn:active {
+    transform: scale(0.9);
+}
+
+/* The content area... the 'body' of the work */
+.frame-body {
+    flex: 1;
+    padding: 20px;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-y: auto;
+    background: rgba(0, 0, 0, 0.1);
+}
+
+/* Limiting those 250px monsters so they don't break the UI */
+.f-btn img {
+    width: 14px;  /* Force width */
+    height: 14px; /* Force height */
+    object-fit: contain; /* Don't stretch the art! */
+    pointer-events: none;
+}
+
+/* Ensure the container stays small too.. */
+.f-btn {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Icons in the frame  */
+.frame-meta i, .frame-meta img {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+}
+
+/* Scrollbar for the body... keeping it thin and... smooth criminaly */
+.frame-body::-webkit-scrollbar {
+    width: 3px;
+}
+
+.frame-body::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* State when GO BIG is active */
+.frame.maximized {
+    border-radius: 0;
+    border: none;
+}

@@ -1,0 +1,81 @@
+#startup-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: #030305; /* Deep space black */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 99999; /* Stay on top of everything! */
+    transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1), filter 1s ease;
+}
+
+/* The "Platinum" Brand Title */
+.boot-logo {
+    font-family: var(--font-code);
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 12px;
+    color: #ffffff;
+    text-transform: uppercase;
+    margin-bottom: 50px;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+}
+
+/* The VS Code-style console logs */
+#boot-console {
+    width: 400px;
+    height: 120px;
+    font-family: var(--font-code);
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.3); /* Dimmed so it looks technical */
+    overflow: hidden;
+    margin-bottom: 30px;
+    line-height: 1.6;
+    pointer-events: none;
+}
+
+/* The loading track... because we need to go somewhere */
+.loader-track {
+    width: 300px;
+    height: 1px; /* Ultra thin for that pro look */
+    background: rgba(255, 255, 255, 0.05);
+    position: relative;
+    overflow: hidden;
+}
+
+/* The actual bar moving... hopefully fast */
+#loading-bar {
+    width: 0%;
+    height: 100%;
+    background: #ffffff;
+    box-shadow: 0 0 10px #ffffff;
+    transition: width 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Subtle scanlines... making it look like a real virtual machine */
+#startup-screen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        rgba(18, 16, 16, 0) 50%, 
+        rgba(0, 0, 0, 0.05) 50%
+    );
+    background-size: 100% 4px;
+    z-index: 10;
+    pointer-events: none;
+}
+
+/* A little glow in the center... just because */
+#startup-screen::after {
+    content: "";
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.03) 0%, transparent 70%);
+    z-index: -1;
+}
